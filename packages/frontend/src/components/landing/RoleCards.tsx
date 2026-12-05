@@ -1,3 +1,5 @@
+import { PosStaggerGroup, PosStaggerItem } from "@/components/motion/PosStageTransition";
+
 const ROLES = [
   {
     role: 'Franchise HQ',
@@ -45,13 +47,13 @@ export function RoleCards() {
           </p>
         </div>
 
-        <div className="mt-12 grid divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <PosStaggerGroup className="mt-12 grid divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800 md:grid-cols-3 md:divide-x md:divide-y-0">
           {ROLES.map((item) => (
-            <div key={item.role} className="py-6 md:px-6 md:first:pl-0 md:last:pr-0">
+            <PosStaggerItem key={item.role} className="py-6 md:px-6 md:first:pl-0 md:last:pr-0">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 {item.role}
               </h3>
-              <p className="mt-0.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+              <p className="mt-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
                 {item.subtitle}
               </p>
 
@@ -60,9 +62,9 @@ export function RoleCards() {
                   <li key={cap}>{cap}</li>
                 ))}
               </ul>
-            </div>
+            </PosStaggerItem>
           ))}
-        </div>
+        </PosStaggerGroup>
       </div>
     </section>
   );

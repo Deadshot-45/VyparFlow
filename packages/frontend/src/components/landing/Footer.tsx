@@ -18,7 +18,7 @@ export function Footer() {
               Early access:{" "}
               <a
                 href="mailto:founders@VyparFlow.io"
-                className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
                 founders@VyparFlow.io
               </a>
@@ -67,7 +67,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:flex-row sm:items-center">
           <p className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             Built with tenant-scoped Row-Level Security & httpOnly JWT rotation.
           </p>
           <p>© {new Date().getFullYear()} VyparFlow. All rights reserved.</p>

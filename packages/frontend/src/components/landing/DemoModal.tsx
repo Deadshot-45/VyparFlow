@@ -12,6 +12,7 @@ import {
 import { CheckCircle2, X } from "lucide-react";
 import { z } from "zod";
 import { useToast } from "@/lib/toast-context";
+import { PosStageTransition } from "@/components/motion/PosStageTransition";
 
 const DemoRequestSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name."),
@@ -135,9 +136,10 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
               <X className="h-4 w-4" />
             </button>
 
-            {submitted ? (
+            <PosStageTransition stageKey={submitted ? "confirmed" : "form"}>
+              {submitted ? (
               <div className="py-4 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircle2 className="mx-auto h-10 w-10 text-blue-600 dark:text-blue-400" />
                 <h2
                   id="demo-modal-title"
                   className="mt-4 text-xl font-bold text-slate-900 dark:text-white"
@@ -155,7 +157,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                     {brandName}
                   </span>{" "}
                   ({branchCount} branches) and will email{" "}
-                  <span className="font-medium text-indigo-600 dark:text-indigo-400">
+                  <span className="font-medium text-blue-600 dark:text-blue-400">
                     {workEmail}
                   </span>
                   .
@@ -163,7 +165,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={closeDemoModal}
-                  className="mt-6 w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
+                  className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
                 >
                   Done
                 </button>
@@ -204,7 +206,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Aarav Mehta"
-                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                   </div>
 
@@ -222,7 +224,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                       value={workEmail}
                       onChange={(e) => setWorkEmail(e.target.value)}
                       placeholder="aarav@franchisebrand.com"
-                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                   </div>
 
@@ -240,7 +242,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                       value={brandName}
                       onChange={(e) => setBrandName(e.target.value)}
                       placeholder="Brew & Co. Franchises"
-                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                   </div>
 
@@ -257,7 +259,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                       onChange={(e) =>
                         setBranchCount(e.target.value as BranchRange)
                       }
-                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                       <option value="1-5">1-5 branches</option>
                       <option value="6-20">6-20 branches</option>
@@ -268,13 +270,14 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500"
+                    className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500"
                   >
                     Request Founding Partner Demo
                   </button>
                 </form>
               </>
-            )}
+              )}
+            </PosStageTransition>
           </div>
         </div>
       )}

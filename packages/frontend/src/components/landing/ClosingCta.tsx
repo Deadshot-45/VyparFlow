@@ -15,7 +15,7 @@ export function ClosingCta() {
           </p>
         </div>
 
-        <BookDemoButton className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-500">
+        <BookDemoButton className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500">
           Book a Live Demo
           <ArrowRight className="h-4 w-4" />
         </BookDemoButton>

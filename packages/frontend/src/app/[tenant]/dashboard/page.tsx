@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useTenant } from '@/lib/tenant-context';
 import { useToast } from '@/lib/toast-context';
 import { ApiClientError } from '@/lib/api-client';
+import { Pos3DCard } from '@/components/motion/Pos3DCard';
 
 interface PaginatedUsers {
   items: PublicUser[];
@@ -214,30 +215,36 @@ export default function TenantDashboardPage() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Workspace Status
-          </p>
-          <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
-            {tenant.status}
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Your Role
-          </p>
-          <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
-            {user?.role ?? '—'}
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Team Members
-          </p>
-          <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
-            {loadingUsers ? '—' : users.length}
-          </p>
-        </div>
+        <Pos3DCard maxTiltDeg={3} liftPx={4}>
+          <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Workspace Status
+            </p>
+            <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
+              {tenant.status}
+            </p>
+          </div>
+        </Pos3DCard>
+        <Pos3DCard maxTiltDeg={3} liftPx={4}>
+          <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Your Role
+            </p>
+            <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
+              {user?.role ?? '—'}
+            </p>
+          </div>
+        </Pos3DCard>
+        <Pos3DCard maxTiltDeg={3} liftPx={4}>
+          <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Team Members
+            </p>
+            <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
+              {loadingUsers ? '—' : users.length}
+            </p>
+          </div>
+        </Pos3DCard>
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">

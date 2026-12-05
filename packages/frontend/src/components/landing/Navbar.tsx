@@ -24,11 +24,11 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="grid h-8 w-8 grid-cols-2 gap-0.5 rounded-lg bg-indigo-600 p-1.5 shadow-sm"
+            className="grid h-8 w-8 grid-cols-2 gap-0.5 rounded-lg bg-blue-600 p-1.5 shadow-sm"
           >
             <span className="rounded-[2px] bg-white" />
-            <span className="rounded-[2px] bg-indigo-200" />
-            <span className="rounded-[2px] bg-indigo-200" />
+            <span className="rounded-[2px] bg-blue-200" />
+            <span className="rounded-[2px] bg-blue-200" />
             <span className="rounded-[2px] bg-white" />
           </span>
           <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
@@ -59,7 +59,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={openDemoModal}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500"
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500"
           >
             Book a Live Demo
           </button>
@@ -111,7 +111,7 @@ export function Navbar() {
                 setMobileOpen(false);
                 openDemoModal();
               }}
-              className="mt-1 w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-500"
+              className="mt-1 w-full rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-500"
             >
               Book a Live Demo
             </button>

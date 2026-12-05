@@ -67,7 +67,7 @@ export function FaqAccordion() {
                   <ChevronDown
                     className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 dark:text-slate-400 ${
                       isOpen
-                        ? "rotate-180 text-indigo-600 dark:text-indigo-400"
+                        ? "rotate-180 text-blue-600 dark:text-blue-400"
                         : ""
                     }`}
                   />

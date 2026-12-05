@@ -12,6 +12,8 @@ import {
   WifiOff,
   Zap,
 } from "lucide-react";
+import { Pos3DCard } from "@/components/motion/Pos3DCard";
+import { PosStageTransition } from "@/components/motion/PosStageTransition";
 
 type FeatureTabKey = "pos" | "hr";
 
@@ -102,7 +104,7 @@ export function FeatureTabs() {
               onClick={() => setActiveTab("pos")}
               className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === "pos"
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-blue-600 text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
@@ -116,7 +118,7 @@ export function FeatureTabs() {
               onClick={() => setActiveTab("hr")}
               className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === "hr"
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-blue-600 text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
@@ -126,25 +128,26 @@ export function FeatureTabs() {
           </div>
         </div>
 
-        <dl
-          key={activeTab}
-          className="animate-panel-reveal mt-10 grid gap-x-12 gap-y-8 border-t border-slate-200 pt-8 dark:border-slate-800 sm:grid-cols-2"
-        >
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title}>
-                <dt className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white">
-                  <Icon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                  {item.title}
-                </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  {item.description}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+        <PosStageTransition stageKey={activeTab}>
+          <dl className="mt-10 grid gap-x-12 gap-y-8 border-t border-slate-200 pt-8 dark:border-slate-800 sm:grid-cols-2">
+            {items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Pos3DCard key={item.title} maxTiltDeg={3} liftPx={4}>
+                  <div className="rounded-xl p-2 transition-colors hover:bg-white/80 dark:hover:bg-slate-900/60">
+                    <dt className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white">
+                      <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                      {item.title}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {item.description}
+                    </dd>
+                  </div>
+                </Pos3DCard>
+              );
+            })}
+          </dl>
+        </PosStageTransition>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import { PosStaggerGroup, PosStaggerItem } from "@/components/motion/PosStageTransition";
+
 const STEPS = [
   {
     title: 'Spin up an isolated tenant workspace',
@@ -33,13 +35,13 @@ export function HowItWorks() {
           </p>
         </div>
 
-        <ol className="mt-12 grid gap-8 md:grid-cols-3">
+        <PosStaggerGroup className="mt-12 grid gap-8 md:grid-cols-3">
           {STEPS.map((step, idx) => (
-            <li
+            <PosStaggerItem
               key={step.title}
               className="border-t border-slate-300 pt-5 dark:border-slate-700"
             >
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
                 Step {idx + 1}
               </p>
               <h3 className="mt-2 text-base font-semibold text-slate-900 dark:text-white">
@@ -48,9 +50,9 @@ export function HowItWorks() {
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {step.description}
               </p>
-            </li>
+            </PosStaggerItem>
           ))}
-        </ol>
+        </PosStaggerGroup>
       </div>
     </section>
   );

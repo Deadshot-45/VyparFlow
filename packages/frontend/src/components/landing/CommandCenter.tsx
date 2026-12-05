@@ -1,4 +1,5 @@
 import { Building2, Check, ShieldCheck } from "lucide-react";
+import { Pos3DCard } from "@/components/motion/Pos3DCard";
 
 const HQ_BENEFITS = [
   "Push menu, catalog, and tax updates across 50+ branches in one click.",
@@ -33,7 +34,7 @@ export function CommandCenter() {
           <ul className="mt-6 space-y-3">
             {HQ_BENEFITS.map((benefit) => (
               <li key={benefit} className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
                 <span className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                   {benefit}
                 </span>
@@ -44,10 +45,11 @@ export function CommandCenter() {
 
         {/* Flat hierarchy table */}
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <Pos3DCard maxTiltDeg={4} liftPx={6}>
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-950/60">
               <div className="flex items-center gap-2.5">
-                <Building2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <div>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     Franchise HQ Master Template
@@ -57,7 +59,7 @@ export function CommandCenter() {
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-xs font-medium text-indigo-600 dark:text-indigo-400">
+              <span className="font-mono text-xs font-medium text-blue-600 dark:text-blue-400">
                 Master
               </span>
             </div>
@@ -76,14 +78,15 @@ export function CommandCenter() {
                       {node.workspace}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 font-medium text-blue-700 dark:text-blue-400">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Isolated Tenant DB Scope
                   </span>
                 </div>
               ))}
             </div>
-          </div>
+            </div>
+          </Pos3DCard>
         </div>
       </div>
     </section>
