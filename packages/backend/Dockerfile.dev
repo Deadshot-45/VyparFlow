@@ -1,0 +1,21 @@
+FROM node:20-alpine
+
+RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+
+WORKDIR /app
+
+COPY package.json pnpm-workspace.yaml turbo.json ./
+COPY packages/shared-types/package.json packages/shared-types/
+COPY packages/backend/package.json packages/backend/
+
+RUN pnpm install --filter=@vyaparflow/shared-types --filter=@vyaparflow/backend
+
+COPY packages/shared-types packages/shared-types
+COPY packages/backend packages/backend
+
+RUN pnpm --filter=@vyaparflow/shared-types build
+RUN pnpm --filter=@vyaparflow/backend db:generate
+
+EXPOSE 4000
+
+CMD ["pnpm", "--filter=@vyaparflow/backend", "dev"]

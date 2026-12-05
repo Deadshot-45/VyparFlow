@@ -1,0 +1,68 @@
+'use client';
+
+import Link from 'next/link';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
+import { useAuth } from '@/lib/auth-context';
+import { useTenant } from '@/lib/tenant-context';
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { user, tenantSlug, logout } = useAuth();
+  const tenant = useTenant();
+
+  return (
+    <ProtectedRoute>
+      <div className="flex min-h-screen flex-col bg-slate-50 md:flex-row">
+        <aside className="w-full border-b border-slate-200 bg-white md:w-64 md:border-b-0 md:border-r">
+          <div className="flex h-16 items-center justify-between border-b border-slate-200 px-6">
+            <div>
+              <p className="text-sm font-bold text-slate-900">VyaparFlow</p>
+              <p className="text-xs text-slate-500">
+                {tenant.status === 'NOT_FOUND' ? tenantSlug : tenant.name}
+              </p>
+            </div>
+          </div>
+
+          <nav className="space-y-1 p-4">
+            <Link
+              href={`/${tenantSlug}/dashboard`}
+              className="block rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700"
+            >
+              Overview
+            </Link>
+          </nav>
+        </aside>
+
+        <div className="flex flex-1 flex-col">
+          <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
+            <div className="text-sm text-slate-600">
+              Tenant: <span className="font-medium text-slate-900">{tenantSlug}</span>
+            </div>
+            <div className="flex items-center gap-4">
+              {user && (
+                <div className="text-right text-xs">
+                  <p className="font-medium text-slate-900">
+                    {user.firstName} {user.lastName}
+                  </p>
+                  <p className="text-slate-500">{user.role}</p>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={logout}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Sign out
+              </button>
+            </div>
+          </header>
+
+          <main className="flex-1 p-6">{children}</main>
+        </div>
+      </div>
+    </ProtectedRoute>
+  );
+}

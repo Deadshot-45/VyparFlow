@@ -1,0 +1,31 @@
+{
+  "name": "vyaparflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant SaaS platform - Next.js frontend + Express.js backend",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:backend": "pnpm --filter=@vyaparflow/backend dev",
+    "dev:frontend": "pnpm --filter=@vyaparflow/frontend dev",
+    "build": "pnpm --filter=@vyaparflow/shared-types build && pnpm --filter=@vyaparflow/backend build && pnpm --filter=@vyaparflow/frontend build",
+    "build:backend": "pnpm --filter=@vyaparflow/backend build",
+    "build:frontend": "pnpm --filter=@vyaparflow/frontend build",
+    "lint": "pnpm --filter=@vyaparflow/shared-types lint && pnpm --filter=@vyaparflow/backend lint && pnpm --filter=@vyaparflow/frontend lint",
+    "test": "pnpm --filter=@vyaparflow/backend test",
+    "db:generate": "pnpm --filter=@vyaparflow/backend db:generate",
+    "db:push": "pnpm --filter=@vyaparflow/backend db:push",
+    "db:migrate": "pnpm --filter=@vyaparflow/backend db:migrate",
+    "db:studio": "pnpm --filter=@vyaparflow/backend db:studio",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "clean": "pnpm --filter=@vyaparflow/backend clean && pnpm --filter=@vyaparflow/frontend clean && pnpm --filter=@vyaparflow/shared-types clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}
