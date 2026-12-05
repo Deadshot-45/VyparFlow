@@ -1,5 +1,8 @@
+import { notFound } from 'next/navigation';
 import { AuthProvider } from '@/lib/auth-context';
 import { TenantProvider, type TenantInfo } from '@/lib/tenant-context';
+
+const TENANT_SLUG_REGEX = /^[a-z0-9-]{2,50}$/;
 
 const SERVER_API_URL =
   process.env.INTERNAL_API_URL ||
@@ -40,11 +43,20 @@ export default async function TenantLayout({
   params: Promise<{ tenant: string }>;
 }) {
   const { tenant: tenantSlug } = await params;
+  if (!TENANT_SLUG_REGEX.test(tenantSlug)) {
+    notFound();
+  }
+
   const tenant = await fetchTenantInfo(tenantSlug);
 
   return (
     <TenantProvider tenant={tenant}>
-      <AuthProvider tenantSlug={tenantSlug}>{children}</AuthProvider>
+      <AuthProvider
+        tenantSlug={tenantSlug}
+        skipInitialRefresh={tenant.status === 'NOT_FOUND'}
+      >
+        {children}
+      </AuthProvider>
     </TenantProvider>
   );
 }

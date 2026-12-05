@@ -6,7 +6,7 @@
 
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../generated/prisma/client';
 import { AppError, isOperationalError, errorCodeToStatus } from '../utils/errors';
 import logger from '../utils/logger';
 import { config } from '../config';
@@ -21,7 +21,26 @@ export function errorHandler(
   res: Response,
   _next: NextFunction
 ): void {
-  // Log error
+  // Handle operational errors (expected 4xx/5xx errors)
+  if (error instanceof AppError) {
+    if (error.statusCode >= 500) {
+      logger.error({ err: error, stack: error.stack }, 'Request error');
+    } else {
+      logger.warn({ code: error.code, statusCode: error.statusCode }, error.message);
+    }
+
+    res.status(error.statusCode).json({
+      success: false,
+      error: {
+        code: error.code,
+        message: error.message,
+        details: error.details,
+      },
+    });
+    return;
+  }
+
+  // Log unexpected / validation / Prisma errors
   logger.error({ err: error, stack: error.stack }, 'Request error');
 
   // Handle Zod validation errors
@@ -50,19 +69,6 @@ export function errorHandler(
   // Handle Prisma errors
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     handlePrismaError(error, res);
-    return;
-  }
-
-  // Handle operational errors (expected errors)
-  if (error instanceof AppError) {
-    res.status(error.statusCode).json({
-      success: false,
-      error: {
-        code: error.code,
-        message: error.message,
-        details: error.details,
-      },
-    });
     return;
   }
 

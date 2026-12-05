@@ -1,12 +1,18 @@
 /**
- * Prisma Client Singleton with Tenant Row-Level Security (RLS) Extension
+ * Prisma Client Singleton with Neon Driver Adapter & Tenant RLS Extension
  *
- * Uses AsyncLocalStorage to propagate the active tenantId across async
- * request boundaries and automatically scopes tenant-owned models.
+ * Uses @prisma/adapter-neon with pooled DATABASE_URL and AsyncLocalStorage
+ * to propagate the active tenantId across async request boundaries.
  */
 
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { PrismaClient } from '@prisma/client';
+import path from 'node:path';
+import dotenv from 'dotenv';
+import { PrismaNeon } from '@prisma/adapter-neon';
+import { PrismaClient } from '../generated/prisma/client';
+
+dotenv.config({ path: path.resolve(__dirname, '../../.env.local') });
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const tenantStorage = new AsyncLocalStorage<string>();
 
@@ -27,7 +33,14 @@ export function getCurrentTenantId(): string | undefined {
 const TENANT_SCOPED_MODELS = new Set(['User', 'RefreshToken']);
 
 function createPrismaClient() {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error('DATABASE_URL is not set');
+  }
+
+  const adapter = new PrismaNeon({ connectionString });
   const baseClient = new PrismaClient({
+    adapter,
     log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
   });
 

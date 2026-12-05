@@ -5,11 +5,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { RegisterSchema } from '@vyaparflow/shared-types';
 import { useAuth } from '@/lib/auth-context';
+import { useToast } from '@/lib/toast-context';
 import { ApiClientError } from '@/lib/api-client';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export default function TenantRegisterPage() {
   const router = useRouter();
   const { register, tenantSlug: currentSlug } = useAuth();
+  const toast = useToast();
 
   const [tenantName, setTenantName] = useState('');
   const [tenantSlug, setTenantSlug] = useState(currentSlug);
@@ -34,35 +37,42 @@ export default function TenantRegisterPage() {
     });
 
     if (!parsed.success) {
-      setError(parsed.error.errors[0]?.message || 'Please check your input.');
+      const msg = parsed.error.errors[0]?.message || 'Please check your input.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     setSubmitting(true);
     try {
       const result = await register(parsed.data);
+      toast.success(`Workspace "${result.user.tenantSlug}" created`);
       router.push(`/${result.user.tenantSlug}/dashboard`);
     } catch (err) {
-      if (err instanceof ApiClientError) {
-        setError(err.message);
-      } else {
-        setError('Unable to create organization. Please try again.');
-      }
+      const msg =
+        err instanceof ApiClientError
+          ? err.message
+          : 'Unable to create organization. Please try again.';
+      setError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Create your workspace
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Set up your organization and owner account
-          </p>
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12 dark:bg-slate-950">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="mb-6 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Create your workspace
+            </h1>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Set up your organization and owner account
+            </p>
+          </div>
+          <ThemeToggle />
         </div>
 
         {error && (

@@ -19,6 +19,7 @@ import {
   createTenantApiClient,
   type TenantApiClient,
 } from './api-client';
+import { useToast } from './toast-context';
 
 export interface AuthUser {
   id: string;
@@ -45,11 +46,17 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 interface AuthProviderProps {
   tenantSlug: string;
+  skipInitialRefresh?: boolean;
   children: React.ReactNode;
 }
 
-export function AuthProvider({ tenantSlug, children }: AuthProviderProps) {
+export function AuthProvider({
+  tenantSlug,
+  skipInitialRefresh = false,
+  children,
+}: AuthProviderProps) {
   const router = useRouter();
+  const toast = useToast();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const accessTokenRef = useRef<string | null>(null);
@@ -77,6 +84,11 @@ export function AuthProvider({ tenantSlug, children }: AuthProviderProps) {
 
   // Attempt silent session restore via httpOnly refresh cookie on mount
   useEffect(() => {
+    if (skipInitialRefresh) {
+      setIsLoading(false);
+      return;
+    }
+
     let active = true;
 
     async function restoreSession() {
@@ -105,7 +117,7 @@ export function AuthProvider({ tenantSlug, children }: AuthProviderProps) {
     return () => {
       active = false;
     };
-  }, [apiClient]);
+  }, [apiClient, skipInitialRefresh]);
 
   const login = useCallback(
     async (input: LoginInput): Promise<AuthResponse> => {
@@ -139,9 +151,10 @@ export function AuthProvider({ tenantSlug, children }: AuthProviderProps) {
     } finally {
       accessTokenRef.current = null;
       setUser(null);
+      toast.info('Signed out');
       router.push(`/${tenantSlug}/login`);
     }
-  }, [apiClient, router, tenantSlug]);
+  }, [apiClient, router, tenantSlug, toast]);
 
   const value = useMemo<AuthContextValue>(
     () => ({

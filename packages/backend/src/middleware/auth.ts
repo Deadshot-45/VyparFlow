@@ -17,6 +17,8 @@ declare global {
     interface Request {
       user?: JwtPayload & {
         id: string;
+        firstName: string;
+        lastName: string;
       };
     }
   }
@@ -53,6 +55,8 @@ export async function authenticate(
       select: {
         id: true,
         email: true,
+        firstName: true,
+        lastName: true,
         role: true,
         status: true,
         tenantId: true,
@@ -76,6 +80,8 @@ export async function authenticate(
     req.user = {
       ...payload,
       id: payload.sub,
+      firstName: user.firstName,
+      lastName: user.lastName,
     };
 
     next();
@@ -110,6 +116,8 @@ export async function optionalAuth(
       select: {
         id: true,
         email: true,
+        firstName: true,
+        lastName: true,
         role: true,
         status: true,
         tenantId: true,
@@ -120,6 +128,8 @@ export async function optionalAuth(
       req.user = {
         ...payload,
         id: payload.sub,
+        firstName: user.firstName,
+        lastName: user.lastName,
       };
     }
 

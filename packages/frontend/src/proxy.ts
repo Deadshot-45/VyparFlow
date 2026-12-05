@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 
 const TENANT_SLUG_REGEX = /^[a-z0-9-]{2,50}$/;
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip root, Next.js internals, API routes, and static files

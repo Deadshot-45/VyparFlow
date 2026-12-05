@@ -285,6 +285,8 @@ export async function meController(
       data: {
         user: {
           id: req.user.id,
+          firstName: req.user.firstName,
+          lastName: req.user.lastName,
           email: req.user.email,
           role: req.user.role,
           tenantId: req.user.tenantId,
