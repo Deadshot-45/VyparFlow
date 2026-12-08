@@ -33,7 +33,7 @@ coverage/
 # Editor directories and OS files
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
+!*.vscode/settings.json
 .idea/
 .DS_Store
 Thumbs.db
@@ -53,3 +53,4 @@ packages/backend/prisma/seed.js
 packages/backend/prisma/seed.js.map
 packages/backend/prisma/seed.d.ts
 packages/backend/prisma/seed.d.ts.map
+.vscode/settings.json
