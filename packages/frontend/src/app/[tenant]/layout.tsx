@@ -1,6 +1,14 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AuthProvider } from '@/lib/auth-context';
 import { TenantProvider, type TenantInfo } from '@/lib/tenant-context';
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 const TENANT_SLUG_REGEX = /^[a-z0-9-]{2,50}$/;
 

@@ -1,6 +1,6 @@
-import { ArrowRight } from 'lucide-react';
-import { BookDemoButton } from './DemoModal';
-import { HeroOrbitalShowcase } from './HeroOrbitalShowcase';
+import { ArrowRight } from "lucide-react";
+import { BookDemoButton } from "./DemoModal";
+import { HeroOrbitalShowcase } from "./HeroOrbitalShowcase";
 
 export function Hero() {
   return (
@@ -8,13 +8,15 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-24">
         <div className="lg:col-span-6">
           <h1 className="text-4xl font-bold tracking-[-0.025em] text-slate-900 dark:text-white sm:text-5xl">
-            Run every franchise branch’s sales, inventory, and staff from one unified platform.
+            Run every franchise branch’s sales, inventory, and staff from one
+            unified platform.
           </h1>
 
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-            NexaPOS pairs multi-tenant Point of Sale with built-in HR—linking shift
-            scheduling, terminal clock-ins, and automated payroll across every outlet.
-            Currently onboarding Founding Franchise Partners.
+            VyparFlow is a multi-tenant Point of Sale and HR management platform
+            for multi-branch franchises—linking offline-first billing, shift
+            scheduling, terminal clock-ins, and automated payroll across every
+            outlet. Currently onboarding Founding Franchise Partners.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">

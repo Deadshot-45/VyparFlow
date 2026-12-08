@@ -1,0 +1,24 @@
+# VyparFlow (NexaPos)
+
+> VyparFlow is a multi-tenant Point of Sale (POS) and HR Management platform built for multi-branch franchises. It unifies branch billing, offline-first POS sync, inter-branch inventory transfers, shift scheduling, terminal clock-ins, and automated payroll in a single tenant-isolated platform.
+
+## Core Capabilities
+- **Path-Based Multi-Tenancy**: Every franchisee or branch operates under an isolated `/[tenant]` workspace backed by PostgreSQL Row-Level Security (RLS) and `tenantId` query scoping.
+- **Unified HQ Command Center**: Franchise HQ pushes catalog, menu, and tax updates across 50+ branches in one click while rolling up royalties and sales.
+- **Smart Franchise POS**: Keyboard-first checkout, offline queue sync during internet drops, inter-branch stock transfers, and unified multi-store customer loyalty.
+- **Built-In Franchise HR**: PIN/biometric staff clock-in on POS terminals, multi-branch floating staff rosters, real-time shift tracking, and automated overtime & commission payroll.
+- **Role-Based Access Control (RBAC)**: Scoped permissions for Franchise HQ, Branch Managers, and Cashiers & Staff.
+
+## How Branch Launch Works
+1. Spin up an isolated tenant workspace from the HQ master template.
+2. Assign local staff roles and link POS terminals remotely.
+3. Go live with offline-first billing and monitor branch sales and attendance from HQ.
+
+## Frequently Asked Questions
+- **What happens if a branch loses internet during peak hours?** VyparFlow queues bills locally in offline-first mode and syncs receipts and stock deductions automatically once connectivity returns.
+- **How is data separated between HQ and individual franchisees?** Each franchisee operates inside an isolated tenant workspace with `tenantId` scoping and PostgreSQL Row-Level Security.
+- **Can employees work shifts across multiple branches under one profile?** Yes. Floating staff profiles allow scheduling across multiple outlets and consolidated payroll summaries.
+- **What perks do Founding Franchise Partners receive?** Priority white-glove onboarding, direct engineering support, and locked-in early partner pricing for their first 5 branches.
+
+## Contact
+- Founding Franchise Partner Program: founders@VyparFlow.io

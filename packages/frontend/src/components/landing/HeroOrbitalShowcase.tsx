@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeftRight,
   Building2,
@@ -11,8 +11,8 @@ import {
   MonitorSmartphone,
   ShieldCheck,
   WifiOff,
-} from 'lucide-react';
-import { Pos3DCard } from '@/components/motion/Pos3DCard';
+} from "lucide-react";
+import { Pos3DCard } from "@/components/motion/Pos3DCard";
 
 interface OrbitCardItem {
   id: string;
@@ -25,50 +25,50 @@ interface OrbitCardItem {
 
 const ORBIT_CARDS: OrbitCardItem[] = [
   {
-    id: 'catalog',
-    title: 'HQ Catalog',
-    line1: '50+ branches',
-    status: '1-click push',
+    id: "catalog",
+    title: "HQ Catalog",
+    line1: "50+ branches",
+    status: "1-click push",
     icon: Building2,
     angleDeg: -90,
   },
   {
-    id: 'terminal-login',
-    title: 'Terminal Login',
-    line1: 'POS-01 · Cashier',
-    status: 'PIN verified',
+    id: "terminal-login",
+    title: "Terminal Login",
+    line1: "POS-01 · Cashier",
+    status: "PIN verified",
     icon: KeyRound,
     angleDeg: -30,
   },
   {
-    id: 'attendance',
-    title: 'Attendance',
-    line1: 'Register clock-in',
-    status: 'Shift active',
+    id: "attendance",
+    title: "Attendance",
+    line1: "Register clock-in",
+    status: "Shift active",
     icon: Clock,
     angleDeg: 30,
   },
   {
-    id: 'payroll',
-    title: 'Shift Payroll',
-    line1: 'Overtime & tips',
-    status: 'Auto-synced',
+    id: "payroll",
+    title: "Shift Payroll",
+    line1: "Overtime & tips",
+    status: "Auto-synced",
     icon: CreditCard,
     angleDeg: 90,
   },
   {
-    id: 'offline-sync',
-    title: 'Offline Queue',
-    line1: 'Local bills saved',
-    status: 'Zero downtime',
+    id: "offline-sync",
+    title: "Offline Queue",
+    line1: "Local bills saved",
+    status: "Zero downtime",
     icon: WifiOff,
     angleDeg: 150,
   },
   {
-    id: 'stock',
-    title: 'Stock Transfer',
-    line1: 'Branch to branch',
-    status: 'Approved',
+    id: "stock",
+    title: "Stock Transfer",
+    line1: "Branch to branch",
+    status: "Approved",
     icon: ArrowLeftRight,
     angleDeg: 210,
   },
@@ -100,7 +100,7 @@ export function HeroOrbitalShowcase() {
             ? undefined
             : {
                 repeat: Infinity,
-                ease: 'linear',
+                ease: "linear",
                 duration: ORBIT_DURATION_SEC,
               }
         }
@@ -127,7 +127,7 @@ export function HeroOrbitalShowcase() {
                     ? undefined
                     : {
                         repeat: Infinity,
-                        ease: 'linear',
+                        ease: "linear",
                         duration: ORBIT_DURATION_SEC,
                       }
                 }
@@ -162,7 +162,7 @@ export function HeroOrbitalShowcase() {
                 </span>
                 <div>
                   <p className="text-xs font-bold text-slate-900 dark:text-white">
-                    NexaPOS
+                    VyparFlow
                   </p>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400">
                     HQ Master Console
