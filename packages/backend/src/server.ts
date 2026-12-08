@@ -14,6 +14,7 @@ const PORT = config.port;
 const server = app.listen(PORT, () => {
   logger.info(`🚀 Server running on port ${PORT} in ${config.nodeEnv} mode`);
   logger.info(`📚 API available at http://localhost:${PORT}${config.apiPrefix}`);
+  logger.info(`📖 API Docs available at http://localhost:${PORT}${config.apiPrefix}/api-docs`);
 });
 
 // Graceful shutdown

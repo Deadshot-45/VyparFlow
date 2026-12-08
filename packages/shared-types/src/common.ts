@@ -71,7 +71,7 @@ export type PaginatedResponse<T> = z.infer<ReturnType<typeof PaginatedResponseSc
 /**
  * ID parameter (UUID or CUID)
  */
-export const IdParamSchema = z.string().cuid();
+export const IdParamSchema = z.string().min(1);
 export const IdParamsSchema = z.object({ id: IdParamSchema });
 
 /**

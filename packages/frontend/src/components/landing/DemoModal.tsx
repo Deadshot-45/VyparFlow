@@ -1,30 +1,40 @@
-"use client";
+'use client';
 
 import {
   createContext,
   FormEvent,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
-} from "react";
-import { CheckCircle2, X } from "lucide-react";
-import { z } from "zod";
-import { useToast } from "@/lib/toast-context";
-import { PosStageTransition } from "@/components/motion/PosStageTransition";
+} from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import { z } from 'zod';
+import { useToast } from '@/lib/toast-context';
+import { PosStageTransition } from '@/components/motion/PosStageTransition';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 const DemoRequestSchema = z.object({
-  fullName: z.string().trim().min(2, "Please enter your full name."),
-  workEmail: z.string().trim().email("Please enter a valid work email."),
-  brandName: z
-    .string()
-    .trim()
-    .min(2, "Please enter your franchise brand name."),
-  branchCount: z.enum(["1-5", "6-20", "21-50", "50+"]),
+  fullName: z.string().trim().min(2, 'Please enter your full name.'),
+  workEmail: z.string().trim().email('Please enter a valid work email.'),
+  brandName: z.string().trim().min(2, 'Please enter your franchise brand name.'),
+  branchCount: z.enum(['1-5', '6-20', '21-50', '50+']),
 });
 
-type BranchRange = z.infer<typeof DemoRequestSchema>["branchCount"];
+type BranchRange = z.infer<typeof DemoRequestSchema>['branchCount'];
 
 interface DemoModalContextValue {
   openDemoModal: () => void;
@@ -36,14 +46,14 @@ const DemoModalContext = createContext<DemoModalContextValue | null>(null);
 export function useDemoModal(): DemoModalContextValue {
   const ctx = useContext(DemoModalContext);
   if (!ctx) {
-    throw new Error("useDemoModal must be used within a DemoModalProvider");
+    throw new Error('useDemoModal must be used within a DemoModalProvider');
   }
   return ctx;
 }
 
 export function BookDemoButton({
-  className = "",
-  children = "Book a Live Demo",
+  className = '',
+  children = 'Book a Live Demo',
 }: {
   className?: string;
   children?: React.ReactNode;
@@ -60,14 +70,14 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
   const toast = useToast();
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [fullName, setFullName] = useState("");
-  const [workEmail, setWorkEmail] = useState("");
-  const [brandName, setBrandName] = useState("");
-  const [branchCount, setBranchCount] = useState<BranchRange>("1-5");
-  const [error, setError] = useState("");
+  const [fullName, setFullName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [brandName, setBrandName] = useState('');
+  const [branchCount, setBranchCount] = useState<BranchRange>('1-5');
+  const [error, setError] = useState('');
 
   const openDemoModal = useCallback(() => {
-    setError("");
+    setError('');
     setSubmitted(false);
     setIsOpen(true);
   }, []);
@@ -76,20 +86,9 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
     setIsOpen(false);
   }, []);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeDemoModal();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, closeDemoModal]);
-
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError("");
+    setError('');
 
     const parsed = DemoRequestSchema.safeParse({
       fullName,
@@ -99,69 +98,54 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
     });
 
     if (!parsed.success) {
-      const msg =
-        parsed.error.errors[0]?.message || "Please check your details.";
+      const msg = parsed.error.errors[0]?.message || 'Please check your details.';
       setError(msg);
       toast.error(msg);
       return;
     }
 
     setSubmitted(true);
-    toast.success("Demo request received. Our team will reach out shortly.");
+    toast.success('Demo request received. Our team will reach out shortly.');
   };
 
   const value = useMemo<DemoModalContextValue>(
     () => ({ openDemoModal, closeDemoModal }),
-    [openDemoModal, closeDemoModal],
+    [openDemoModal, closeDemoModal]
   );
 
   return (
     <DemoModalContext.Provider value={value}>
       {children}
 
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="demo-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
-        >
-          <div className="animate-panel-reveal relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-            <button
-              type="button"
-              onClick={closeDemoModal}
-              aria-label="Close modal"
-              className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <PosStageTransition stageKey={submitted ? "confirmed" : "form"}>
-              {submitted ? (
+      <Dialog
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) closeDemoModal();
+        }}
+      >
+        <DialogContent className="max-w-md">
+          <PosStageTransition stageKey={submitted ? 'confirmed' : 'form'}>
+            {submitted ? (
               <div className="py-4 text-center">
                 <CheckCircle2 className="mx-auto h-10 w-10 text-blue-600 dark:text-blue-400" />
-                <h2
-                  id="demo-modal-title"
-                  className="mt-4 text-xl font-bold text-slate-900 dark:text-white"
-                >
-                  Demo Request Confirmed
-                </h2>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                  Thank you,{" "}
-                  <span className="font-semibold text-slate-900 dark:text-white">
-                    {fullName}
-                  </span>
-                  . We have reserved a Founding Franchise Partner walkthrough
-                  for{" "}
-                  <span className="font-semibold text-slate-900 dark:text-white">
-                    {brandName}
-                  </span>{" "}
-                  ({branchCount} branches) and will email{" "}
-                  <span className="font-medium text-blue-600 dark:text-blue-400">
-                    {workEmail}
-                  </span>
-                  .
-                </p>
+                <DialogHeader className="mt-4 items-center text-center">
+                  <DialogTitle>Demo Request Confirmed</DialogTitle>
+                  <DialogDescription className="text-sm">
+                    Thank you,{' '}
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      {fullName}
+                    </span>
+                    . We have reserved a Founding Franchise Partner walkthrough for{' '}
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      {brandName}
+                    </span>{' '}
+                    ({branchCount} branches) and will email{' '}
+                    <span className="font-medium text-blue-600 dark:text-blue-400">
+                      {workEmail}
+                    </span>
+                    .
+                  </DialogDescription>
+                </DialogHeader>
                 <button
                   type="button"
                   onClick={closeDemoModal}
@@ -172,18 +156,12 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
               </div>
             ) : (
               <>
-                <div>
-                  <h2
-                    id="demo-modal-title"
-                    className="text-xl font-bold text-slate-900 dark:text-white"
-                  >
-                    Book a Live Demo
-                  </h2>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                    See how VyparFlow unifies multi-branch POS and HR for your
-                    franchise.
-                  </p>
-                </div>
+                <DialogHeader>
+                  <DialogTitle>Book a Live Demo</DialogTitle>
+                  <DialogDescription className="text-sm">
+                    See how NexaPOS unifies multi-branch POS and HR for your franchise.
+                  </DialogDescription>
+                </DialogHeader>
 
                 {error && (
                   <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-800 dark:bg-red-950/70 dark:text-red-200">
@@ -247,25 +225,25 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="demo-branch-count"
-                      className="block text-xs font-medium text-slate-700 dark:text-slate-300"
-                    >
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                       Number of Branches
                     </label>
-                    <select
-                      id="demo-branch-count"
-                      value={branchCount}
-                      onChange={(e) =>
-                        setBranchCount(e.target.value as BranchRange)
-                      }
-                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                    >
-                      <option value="1-5">1-5 branches</option>
-                      <option value="6-20">6-20 branches</option>
-                      <option value="21-50">21-50 branches</option>
-                      <option value="50+">50+ branches</option>
-                    </select>
+                    <div className="mt-1">
+                      <Select
+                        value={branchCount}
+                        onValueChange={(value) => setBranchCount(value as BranchRange)}
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1-5">1-5 branches</SelectItem>
+                          <SelectItem value="6-20">6-20 branches</SelectItem>
+                          <SelectItem value="21-50">21-50 branches</SelectItem>
+                          <SelectItem value="50+">50+ branches</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
 
                   <button
@@ -276,11 +254,10 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
                   </button>
                 </form>
               </>
-              )}
-            </PosStageTransition>
-          </div>
-        </div>
-      )}
+            )}
+          </PosStageTransition>
+        </DialogContent>
+      </Dialog>
     </DemoModalContext.Provider>
   );
 }

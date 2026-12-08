@@ -1,12 +1,15 @@
 'use client';
 
 import { createContext, useContext } from 'react';
+import type { BusinessType } from '@vyaparflow/shared-types';
 
 export interface TenantInfo {
   id: string;
   slug: string;
   name: string;
   status: string;
+  businessType?: BusinessType;
+  allowNegativeStock?: boolean;
 }
 
 const TenantContext = createContext<TenantInfo | null>(null);

@@ -21,6 +21,13 @@ body {
   color: #e0e7ff;
 }
 
+/* View Transition circular theme wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Spatial 3D perspective stage for the focal product preview */
 .spatial-stage {
   perspective: 1200px;

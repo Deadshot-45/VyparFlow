@@ -11,7 +11,15 @@ import prisma, { runWithTenant } from '../prisma/client';
 import { NotFoundError, ForbiddenError } from '../utils/errors';
 import { ErrorCode } from '@vyaparflow/shared-types';
 
-const RESERVED_ROOT_SEGMENTS = new Set(['health', 'ready', 'auth', 'tenants', 'users']);
+const RESERVED_ROOT_SEGMENTS = new Set([
+  'health',
+  'ready',
+  'auth',
+  'tenants',
+  'users',
+  'api-docs',
+  'api-docs.json',
+]);
 
 // Extend Express Request type
 declare global {

@@ -30,7 +30,14 @@ export function getCurrentTenantId(): string | undefined {
   return tenantStorage.getStore();
 }
 
-const TENANT_SCOPED_MODELS = new Set(['User', 'RefreshToken']);
+const TENANT_SCOPED_MODELS = new Set([
+  'User',
+  'RefreshToken',
+  'Category',
+  'Supplier',
+  'Product',
+  'StockMovement',
+]);
 
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL;

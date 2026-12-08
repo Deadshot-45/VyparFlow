@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
@@ -15,8 +16,8 @@ export type ResolvedTheme = 'light' | 'dark';
 interface ThemeContextValue {
   mode: ThemeMode;
   resolvedTheme: ResolvedTheme;
-  setMode: (mode: ThemeMode) => void;
-  toggleTheme: () => void;
+  setMode: (mode: ThemeMode, origin?: Element | null) => void;
+  toggleTheme: (origin?: Element | null) => void;
 }
 
 const STORAGE_KEY = 'vyaparflow-theme';
@@ -30,6 +31,52 @@ function getSystemTheme(): ResolvedTheme {
 function applyThemeClass(resolved: ResolvedTheme) {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle('dark', resolved === 'dark');
+}
+
+interface ViewTransitionLike {
+  ready: Promise<void>;
+}
+
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (callback: () => void) => ViewTransitionLike;
+};
+
+function wipeFromOrigin(origin: Element | null | undefined, change: () => void) {
+  const doc = document as DocumentWithViewTransition;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!origin || !doc.startViewTransition || reducedMotion) {
+    change();
+    return;
+  }
+
+  const rect = origin.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const end = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const transition = doc.startViewTransition(() => {
+    flushSync(change);
+  });
+
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${end}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: 620,
+        easing: 'cubic-bezier(.65, 0, .35, 1)',
+        pseudoElement: '::view-transition-new(root)',
+      }
+    );
+  });
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -60,14 +107,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return () => media.removeEventListener('change', sync);
   }, [mode]);
 
-  const setMode = useCallback((nextMode: ThemeMode) => {
-    setModeState(nextMode);
-    window.localStorage.setItem(STORAGE_KEY, nextMode);
+  const setMode = useCallback((nextMode: ThemeMode, origin?: Element | null) => {
+    const nextResolved = nextMode === 'system' ? getSystemTheme() : nextMode;
+    wipeFromOrigin(origin, () => {
+      setModeState(nextMode);
+      setResolvedTheme(nextResolved);
+      window.localStorage.setItem(STORAGE_KEY, nextMode);
+      applyThemeClass(nextResolved);
+    });
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setMode(resolvedTheme === 'dark' ? 'light' : 'dark');
-  }, [resolvedTheme, setMode]);
+  const toggleTheme = useCallback(
+    (origin?: Element | null) => {
+      setMode(resolvedTheme === 'dark' ? 'light' : 'dark', origin);
+    },
+    [resolvedTheme, setMode]
+  );
 
   const value = useMemo<ThemeContextValue>(
     () => ({ mode, resolvedTheme, setMode, toggleTheme }),

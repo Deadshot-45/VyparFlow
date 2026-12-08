@@ -21,6 +21,13 @@ import prisma from "./prisma/client";
 import authRoutes from "./modules/auth/auth.routes";
 import tenantRoutes from "./modules/tenant/tenant.routes";
 import userRoutes from "./modules/user/user.routes";
+import {
+  catalogRouter,
+  categoryRouter,
+  supplierRouter,
+} from "./modules/catalog/catalog.routes";
+import inventoryRoutes from "./modules/inventory/inventory.routes";
+import { buildOpenApiSpec, renderSwaggerHtml } from "./docs/openapi";
 
 const app: Express = express();
 
@@ -95,8 +102,27 @@ app.get(
   }),
 );
 
+// API Documentation (OpenAPI JSON + Swagger UI)
+app.get(`${config.apiPrefix}/api-docs.json`, (_req, res) => {
+  res.json(buildOpenApiSpec());
+});
+
+app.get(`${config.apiPrefix}/api-docs`, (_req, res) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self' https://unpkg.com; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com;",
+  );
+  res.type("html").send(renderSwaggerHtml(`${config.apiPrefix}/api-docs.json`));
+});
+
 // Tenant resolution middleware (applies to all routes after this)
 app.use(resolveTenant);
+
+// Prevent browser/proxy caching on authenticated or mutable multi-tenant API routes
+app.use(config.apiPrefix, (_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store, private");
+  next();
+});
 
 // Public tenant info endpoint for frontend tenant validation
 app.get(
@@ -110,6 +136,8 @@ app.get(
         slug: true,
         name: true,
         status: true,
+        businessType: true,
+        allowNegativeStock: true,
         settings: true,
       },
     });
@@ -124,6 +152,10 @@ app.get(
 // Path-based tenant-scoped API routes (/api/v1/:tenantSlug/...)
 app.use(`${config.apiPrefix}/:tenantSlug/auth`, authRoutes);
 app.use(`${config.apiPrefix}/:tenantSlug/users`, requireTenant, userRoutes);
+app.use(`${config.apiPrefix}/:tenantSlug/catalog`, requireTenant, catalogRouter);
+app.use(`${config.apiPrefix}/:tenantSlug/categories`, requireTenant, categoryRouter);
+app.use(`${config.apiPrefix}/:tenantSlug/suppliers`, requireTenant, supplierRouter);
+app.use(`${config.apiPrefix}/:tenantSlug/inventory`, requireTenant, inventoryRoutes);
 
 // Non-prefixed routes (register, super-admin tenant CRUD, or X-Tenant-Slug header)
 app.use(`${config.apiPrefix}/auth`, authRoutes);
