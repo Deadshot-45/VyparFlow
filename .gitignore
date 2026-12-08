@@ -43,4 +43,13 @@ Thumbs.db
 *.sln
 *.sw?
 
-.agents/
+.agents/skills
+.AGENTS.md
+skills-lock.json
+
+# Generated Prisma & seed build outputs
+packages/backend/src/generated/
+packages/backend/prisma/seed.js
+packages/backend/prisma/seed.js.map
+packages/backend/prisma/seed.d.ts
+packages/backend/prisma/seed.d.ts.map
